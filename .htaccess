@@ -1,0 +1,126 @@
+# Apache Configuration for FinanceHub Corporate
+# URL Routing and Security Settings
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Set default character encoding
+AddDefaultCharset UTF-8
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# PHP settings
+<IfModule mod_php7.c>
+    php_value display_errors Off
+    php_value log_errors On
+    php_value error_log logs/php_errors.log
+    php_value max_execution_time 30
+    php_value memory_limit 128M
+    php_value post_max_size 1M
+    php_value upload_maxfilesize 1M
+</IfModule>
+
+<IfModule mod_php8.c>
+    php_value display_errors Off
+    php_value log_errors On
+    php_value error_log logs/php_errors.log
+    php_value max_execution_time 30
+    php_value memory_limit 128M
+    php_value post_max_size 1M
+    php_value upload_maxfilesize 1M
+</IfModule>
+
+# Cache control for static files
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# Compress text files
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# Protect cache directory
+<Files "cache/*">
+    Require all denied
+</Files>
+
+<IfModule mod_version.c>
+    <Files "cache/*">
+        Require all denied
+    </Files>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    <Files "cache/*">
+        Order allow,deny
+        Deny from all
+    </Files>
+</IfModule>
+
+# Protect PHP configuration files
+<Files "*.ini">
+    Require all denied
+</Files>
+
+<IfModule mod_version.c>
+    <Files "*.ini">
+        Require all denied
+    </Files>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    <Files "*.ini">
+        Order allow,deny
+        Deny from all
+    </Files>
+</IfModule>
+
+# Default character encoding
+AddDefaultCharset UTF-8
+
+# Clean URLs - redirect to pages
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Markets page
+RewriteRule ^markets/?$ pages/markets.php [L,QSA]
+
+# Analytics page
+RewriteRule ^analytics/?$ pages/analytics.php [L,QSA]
+
+# Support page
+RewriteRule ^support/?$ pages/support.php [L,QSA]
+
+# Alternative: If mod_rewrite doesn't work, use these direct links:
+# /ex-rate/markets -> pages/markets.php
+# /ex-rate/analytics -> pages/analytics.php
+# /ex-rate/support -> pages/support.php
+
+# Force HTTPS (uncomment for production with SSL)
+# <IfModule mod_rewrite.c>
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
