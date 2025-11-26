@@ -12,9 +12,9 @@ $assets_path = $is_subdirectory ? '../assets/css/styles.css' : 'assets/css/style
 // Map pages to clean URLs for navigation
 $active_nav = [
     'index.php' => 'exchange',
-    'pages/markets.php' => 'markets',
-    'pages/analytics.php' => 'analytics',
-    'pages/support.php' => 'support'
+    'markets.php' => 'markets',     // <-- Changed from 'pages/markets.php'
+    'analytics.php' => 'analytics', // <-- Changed from 'pages/analytics.php'
+    'support.php' => 'support'
 ][$current_page] ?? 'exchange';
 ?>
 
